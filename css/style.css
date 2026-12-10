@@ -1,0 +1,723 @@
+/*** COLOR ***/
+:root {
+    --primary: #D95641;
+    --primary-contrast: #FAF9F6;
+    --bg-color-1: #E8F1F2;
+    --bg-color-2: #8BB8BE;
+    --text-1: #2B5B63;
+    --text-2: #12272B;
+    --welle: #2B5B63;
+    --bodenmarkierung: #8BB8BE;
+}
+
+[data-theme="dark"] {
+    --primary: #D95641;
+    --primary-contrast: #2B5B63;
+    --bg-color-1: #12272B;
+    --bg-color-2: #8BB8BE;
+    --text-1: #E8F1F2;
+    --text-2: #FAF9F6;
+    --welle: #8BB8BE;
+    --bodenmarkierung: #12272B;
+}
+
+/*** TYPO ***/
+:root {
+    --font-heading: "Archivo Black", sans-serif;
+    --font-body: "Roboto";
+    --h1-size: 5.33rem;
+    --h2-size: 4rem;
+    --h3-size: 2.08rem;
+    --paragraph-size: 1rem;
+    --button-size: 1.33rem;
+}
+
+body {
+    background-color: var(--bg-color-1);
+    color: var(--text-2);
+    font-family: "Roboto", sans-serif;
+}
+
+main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#hero {
+    width: 100vw;
+    height: 50vw;
+    position: absolute;
+}
+
+/*** PUNKTE PLATZIERUNG ***/
+#hero .gehirn {
+    top: 8%;
+    left: 7%;
+}
+
+#hero .dopamin {
+    top: 55%;
+    left: 65%;
+}
+
+#hero .puls {
+    top: 11%;
+    left: 80%;
+}
+
+#hero .gelenkschonung {
+    top: 64%;
+    left: 14%;
+}
+
+#hero .ruecken {
+    top: 40%;
+    left: 25%;
+}
+
+.infobox p {
+    text-transform: none;
+    color: #FAF9F6;
+}
+
+.infobox h3 {
+    color: #FAF9F6;
+    display: block;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.infopoint {
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--primary);
+    border: none;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.infobox {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 280px;
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    padding-top: 2.5rem;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: var(--paragraph-size);
+    z-index: 10;
+}
+
+/*** Infobox anzeigen, wenn der Punkt "aktiv" ist ***/
+.infopoint.active .infobox {
+    display: block;
+}
+
+/*** Pulsieren stoppen, wenn die Box offen ist ***/
+.infopoint.active {
+    animation: none;
+}
+
+@media (max-width: 768px) {
+    .infopoint {
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+
+    .infobox {
+        width: 200px;
+        padding: 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .infopoint:nth-of-type(1) {
+        top: 8%;
+        left: 5%;
+    }
+
+}
+
+.statistik-btn {
+    position: absolute;
+    top: -110%;
+    right: 20%;
+    background-color: var(--primary);
+    color: var(--bg-color-1);
+    font-family: var(--font-heading);
+    font-size: var(--button-size);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1% 2%;
+    top: 0;
+    overflow: hidden;
+}
+
+header > a {
+    width: 240px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-1);
+}
+
+#navbar {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    gap: 6rem;
+    justify-content: center;
+}
+
+.active {
+    font-weight: bold;
+    transform: scale(1.05);
+}
+
+#farbmodus-text {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    color: var(--text-2);
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: var(--h1-size);
+    margin: 2% 0 -3% 0;
+    display: flex;
+}
+
+h2 {
+    font-size: var(--h2-size);
+}
+
+h3 {
+    font-size: var(--h3-size);
+}
+
+button {
+    color: var(--bg-color-1);
+    font-size: var(--text-1);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    background-color: var(--primary);
+    padding: 10px;
+    border-radius: 8px;
+    border-style: none;
+}
+
+button:hover {
+    animation: jelly-wobble 0.6s ease;
+}
+
+p, ul {
+    font-size: var(--paragraph-size);
+    font-family: var(--font-body);
+    font-weight: 300;
+}
+
+#schwimmerin {
+    margin: 0 0 -1% 0;
+}
+
+.welle {
+    width: 100%;
+    background-image: url("../img/icons/welle-light.svg");
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    aspect-ratio: 450/50;
+    margin-bottom: -2px;
+}
+
+[data-theme="dark"] {
+    .welle {
+        background-image: url("../img/icons/welle-dark.svg");
+    }
+}
+
+.div-welle {
+    width: 100%;
+    position: relative;
+}
+
+#hauptteil-home {
+    background-color: var(--welle);
+    width: 100%;
+    height: 800px;
+}
+
+/***** STATISTIK *****/
+
+.h3-klein {
+    font-size: var(--text-2);
+}
+
+#schwimm-statistik {
+    color: var(--text-1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--bg-color-1);
+    margin: 5% 20%;
+    padding: 50px;
+    border-radius: 20px;
+}
+
+.titelzentriert {
+    margin-top: 1%;
+    color: var(--primary-contrast);
+}
+
+#schwimm-statistik h2 {
+    font-family: var(--font-heading);
+}
+
+#schwimm-statistik h3 {
+    color: var(--primary);
+    font-size: 3rem;
+}
+
+#schwimm-statistik button {
+    color: var(--text-1);
+}
+
+#schwimm-statistik small {
+    display: block;
+    margin-top: 1.5rem;
+    line-height: 1.6;
+}
+
+#schwimm-statistik button {
+    color: var(--bg-color-1);
+}
+
+#beschreibung {
+    font-family: "Archivo Black";
+    text-transform: uppercase;
+    font-size: large;
+}
+
+#buttons-statistik {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    background-color: var(--primary);
+    border-radius: 2rem;
+    padding: 0.25rem;
+}
+
+#buttons-statistik.slider-right .slider {
+    transform: translateX(100%);
+}
+
+.slider {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    width: calc(50% - 0.25rem);
+    height: calc(100% - 0.5rem);
+    background-color: var(--text-1);
+    border-radius: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.toggle-btn {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    background: none;
+    color: var(--primary-contrast);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.toggle-btn.active {
+    color: var(--text-1);
+}
+
+/***** STATISTIK ENDE *****/
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+#footer {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    list-style: none;
+}
+
+a {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-family: sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a:hover {
+    animation: jelly-wobble 0.6s ease;
+}
+
+/*** Die eigentliche Wobbly-Bewegung ***/
+@keyframes jelly-wobble {
+    0% {
+        transform: scale(1, 1);
+    }
+    30% {
+        transform: scale(1.12, 0.9);
+    }
+    /*** Breit & flach ***/
+    50% {
+        transform: scale(0.94, 1.06);
+    }
+    /*** Schmal & hoch ***/
+    70% {
+        transform: scale(1.04, 0.97);
+    }
+    /*** Leicht breit ***/
+    85% {
+        transform: scale(0.99, 1.01);
+    }
+    /*** Minimal schmal ***/
+    100% {
+        transform: scale(1, 1);
+    }
+    /*** Wieder normal ***/
+}
+
+@media (max-width: 768px) {
+    :root {
+        --h1-size: 2.92rem;
+        --h2-size: 2.08rem;
+        --h3-size: 1.5rem;
+        --paragraph-size: 0.875rem;
+        --button-size: 1rem;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    #hero {
+        width: 100%;
+        height: 50vw;
+        position: relative;
+    }
+
+    #schwimmerin {
+        width: 85vw;
+    }
+
+    .welle {
+        height: 120px;
+        background-size: 150% auto;
+        background-position: center bottom;
+        margin-top: -100px;
+    }
+
+    #hero .gehirn {
+        top: 1%;
+        left: 10%;
+    }
+
+    #hero .dopamin {
+        top: 60%;
+        left: 75%;
+    }
+
+    #hero .puls {
+        top: 8%;
+        left: 80%;
+    }
+
+    #hero .gelenkschonung {
+        top: 70%;
+        left: 10%;
+    }
+
+    #hero .ruecken {
+        top: 35%;
+        left: 15%;
+    }
+}
+
+#lauf-titel {
+    color: var(--primary);
+}
+
+.fliesstextzentriert {
+    text-align: center;
+    color: var(--primary-contrast);
+}
+
+#hauptteil-geschichte {
+    position: relative;
+    background-color: var(--welle);
+    width: 100%;
+    min-height: 500vh;
+    overflow: hidden;
+}
+
+.einleitung {
+    z-index: 1;
+    width: 100%;
+}
+
+#titel-schwimmbahn {
+    margin-bottom: 5%;
+}
+
+#schwimmleine {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 100%;
+    margin-top: 350px;
+}
+
+#schwimmleine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    background-image: url("../img/icons/schwimmleine.svg");
+    background-size: auto 60%;
+    z-index: 1;
+}
+
+.bodenmarkierung {
+    z-index: 0;
+}
+
+/*** BODENMARKIERUNG ***/
+.bodenmarkierung {
+    position: absolute;
+    top: 200px; /*** Startet weiter unten, damit die Schwimmleine oben drüber hinausragt ***/
+    bottom: 200px; /*** Endet weiter oben, damit die Schwimmleine unten drüber hinausragt ***/
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px; /*** Breite der Querbalken oben & unten ***/
+    z-index: 0;
+}
+
+/*** MITTLERE VERTIKALE LINIE ***/
+.bodenmarkierung::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 50px;
+    transform: translateX(-50%);
+    background-color: var(--bodenmarkierung);
+}
+
+/*** OBERER UND UNTERER QUER-BALKEN ***/
+.bodenmarkierung::after {
+    content: ""; /*** legt fest, dass ein Pseudo-Element doch einen Inhalt hat und so angezeigt werden muss ***/
+    position: absolute;
+    inset: 0; /*** damit spannt es ein Pseudo-Element komplett über sein Eltern-Element ***/
+    background: linear-gradient(var(--bodenmarkierung), var(--bodenmarkierung)) top center / 100% 50px no-repeat,
+    linear-gradient(var(--bodenmarkierung), var(--bodenmarkierung)) bottom center / 100% 50px no-repeat;
+}
+
+
+/*** GESCHICHTSBOX ***/
+.geschichtsbox {
+    position: absolute;
+    width: 22%;
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: var(--paragraph-size);
+}
+
+.geschichts-artikel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 25%;
+}
+
+.geschichtsbox h3 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    color: var(--primary-contrast);
+    display: block;
+    text-align: left;
+}
+
+.geschichtsbox p {
+    text-transform: none;
+}
+
+.geschichts-artikel .geschichtsbox {
+    position: static;
+    width: 100%;
+}
+
+.geschichts-artikel .bild-video {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* Positionen */
+.geschichts-artikel.sprung {
+    top: 15%;
+    left: 10%;
+}
+
+.geschichts-artikel.stzo {
+    top: 30%;
+    right: 10%;
+}
+
+.geschichts-artikel.delfin {
+    top: 40%;
+    left: 10%;
+}
+
+.geschichts-artikel.wettkaempfe {
+    top: 56%;
+    right: 10%;
+}
+
+.geschichts-artikel.rettungsschwimmen {
+    top: 68%;
+    left: 10%;
+}
+
+.geschichts-artikel.jetzt {
+    top: 82%;
+    right: 10%;
+}
+
+.bild-video {
+    border-radius: 12px;
+    width: 60%;
+}
+
+/*** IMPRESSUM ***/
+#hauptteil-impressum {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--welle);
+    width: 100%;
+    padding-bottom: 32vh;
+}
+
+/*** KONTAKT ***/
+#hauptteil-kontakt {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--welle);
+    width: 100%;
+}
+
+.kontakt-formular {
+    max-width: 800px;
+    margin: 50px auto 100px auto;
+    padding: 60px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--bg-color-1);
+}
+
+.kontakt-formular label {
+    display: block; /* Erzwingt eine neue Zeile für jedes Label */
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-family: "Archivo Black";
+    text-transform: uppercase;
+}
+
+/* Eingabefelder und Textbereich stylen */
+.kontakt-formular input,
+.kontakt-formular textarea {
+    width: 100%; /* Nutzt die volle Breite des Formulars */
+    padding: 8px;
+    border-style: none;
+    border-radius: 6px;
+    box-sizing: border-box; /* Verhindert, dass Felder wegen Padding über den Rand stehen */
+    font-family: "Roboto Light";
+}
+
+#absenden {
+    margin-top: 20px;
+}
+
+#name #email #nachricht {
+    font-family: var(--font-body);
+}

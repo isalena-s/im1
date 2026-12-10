@@ -1,10 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de-CH">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schwimmen</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon-flossen.png">
+    <link rel="stylesheet" href="css/resets.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
 </head>
-<body>
+<body data-theme="light">
+<header>
+    <a href="index.html"><img src="img/flossen-klein.png" alt="flossen" width="85px"></a>
+    <nav>
+        <ul id="navbar">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="geschichte/index.html">Geschichte</a></li>
+            <li><a href="kontakt/index.html">Kontakt</a></li>
+        </ul>
+    </nav>
+    <button id="toggle-theme" aria-label="Thema umschalten">Farbmodus wechseln</button>
+</header>
+<main>
+    <section id="hero">
+        <!-- Punkt 1 -->
+        <button class="infopoint gehirn" aria-label="Info: Gehirn">
+            <div class="infobox">
+                <h3>Echter Hirndünger</h3>
+                <p>Im Wasser zu sein steigert die Hirndurchblutung um 14 % und schüttet das Wachstumsprotein BDNF aus,
+                    was
+                    neue Nervenzellen spriessen lässt. Laut einer Auswertung der Deutschen Gesellschaft für Neurologie
+                    sinkt
+                    das Demenz- und Alzheimer-Risiko durch regelmässige Bewegung ab der Lebensmitte um 36 bis 45 %.</p>
+            </div>
+        </button>
 
+        <!-- Punkt 2 -->
+        <button class="infopoint dopamin" aria-label="Info: Dopamin">
+            <div class="infobox">
+                <h3>250 % mehr Dopamin</h3>
+                <p>Schwimmst du im kühlen See oder Meer (ca. 14 °C), schüttet dein Körper laut Studien 250 % mehr
+                    Dopamin
+                    aus. Das sorgt für einen stundenlangen Fokus- und Motivationsschub ganz ohne Koffein.</p>
+            </div>
+        </button>
+
+        <!-- Punkt 3 -->
+        <button class="infopoint puls" aria-label="Info: Puls">
+            <div class="infobox">
+                <h3>Tiefer Puls – hohe Beruhigung</h3>
+                <p>Sobald du ins kühle Wasser eintauchst und kurz die Luft anhältst, sinkt dein Puls automatisch um bis
+                    zu
+                    ein Viertel. Dein Nervensystem schaltet sofort vom Stress- in den Ruhemodus, was Panik und innere
+                    Unruhe
+                    bremst.</p>
+            </div>
+        </button>
+
+        <!-- Punkt 4 -->
+        <button class="infopoint gelenkschonung" aria-label="Info: Gelenkschonung">
+            <div class="infobox">
+                <h3>Maximale Gelenkschonung</h3>
+                <p>Das Wasser trägt bis zu 90 % deines Körpergewichts und entlastet Knie sowie Hüften enorm. So bleibst
+                    du
+                    bis ins hohe Alter schmerzfrei mobil und beugst Gelenkverschleiss aktiv vor.</p>
+            </div>
+        </button>
+
+        <!-- Punkt 5 -->
+        <button class="infopoint ruecken" aria-label="Info: Rückenschmerzen">
+            <div class="infobox">
+                <h3>Tschüss Rückenschmerzen</h3>
+                <p>Im Wasser saugen sich deine Bandscheiben ohne Schwerkraft wieder mit Flüssigkeit voll. Laut einer
+                    aktuellen Studie im British Journal of Sports Medicine halbieren sich die Alltagseinschränkungen
+                    durch
+                    chronische Rückenschmerzen durch gezieltes Schwimmen bereits nach acht Wochen.</p>
+            </div>
+        </button>
+    </section>
+    <h1>Der Sprung ins<br>kalte Wasser.</h1>
+    <img src="img/schwimmerin-isalena-klein.png" alt="schwimmerin" width="17%" id="schwimmerin">
+    <div class="div-welle">
+        <div>
+            <a href="#statistik" class="statistik-btn">Statistik</a>
+        </div>
+        <div class="welle"></div>
+    </div>
+    <div id="hauptteil-home">
+        <div class="einleitung">
+            <h3 class="titelzentriert">Warum auch du schwimmen solltest!</h3>
+        </div>
+        <div id="statistik">
+            <section id="schwimm-statistik">
+                <h3 class="h3-klein">Schwimmen und Gesundheit</h3>
+                <div id="buttons-statistik">
+                    <div class="slider"></div>
+                    <button class="toggle-btn active" onclick="zeigeStatistik('herz')">Herz-Kreislauf-Schutz</button>
+                    <button class="toggle-btn" onclick="zeigeStatistik('leben')">Langlebigkeit &amp; Vitalität</button>
+                </div>
+                <h3 id="zahl">−41 %</h3>
+                <p id="beschreibung">Geringere Herz-Kreislauf-Sterblichkeit</p>
+
+                <p id="vergleich">Vergleichswert: 100 % | Schwimmen: 59 %</p>
+
+                <small>
+                    Quelle: Oja et al. (2017), British Journal of Sports Medicine (BJSM) · 80’306 Teilnehmende ·
+                    9,2 Jahre durchschnittliche Beobachtungsdauer.
+                </small>
+            </section>
+        </div>
+    </div>
+</main>
+<footer>
+    <p>©Isalena Sutter, Schwimmen</p>
+    <ul id="footer">
+        <li><a href="./impressum/index.html">Impressum</a></li>
+        <li><a href="./kontakt/index.html">Kontakt</a></li>
+    </ul>
+</footer>
 </body>
 </html>

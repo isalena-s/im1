@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schwimmen</title>
+    <link rel="icon" type="image/x-icon" href="../img/favicon-flossen.png">
+    <link rel="stylesheet" href="../css/resets.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
+</head>
+<body data-theme="light">
+<header>
+    <a href="../index.html"><img src="../img/flossen-klein.png" alt="flossen" width="85px"></a>
+    <nav>
+        <ul id="navbar">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../geschichte/index.html">Geschichte</a></li>
+            <li><a href="index.html" class="active">Kontakt</a></li>
+        </ul>
+    </nav>
+    <button id="toggle-theme" aria-label="Thema umschalten">Farbmodus wechseln</button>
+</header>
+<main>
+    <div id="titel-schwimmbahn">
+        <h1>Kontakt</h1>
+    </div>
+    <div class="div-welle">
+        <div class="welle"></div>
+    </div>
+    <div id="hauptteil-kontakt">
+        <form action="mailto:isalenasutter@gmail.com" method="post" enctype="text/plain" class="kontakt-formular">
+            <h3>Kontaktiere mich!</h3>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required placeholder="Dein Name">
+            <label for="email">E-Mail-Adresse:</label>
+            <input type="email" id="email" name="email" required placeholder="deine.email@beispiel.ch">
+            <label for="nachricht">Nachricht:</label>
+            <textarea id="nachricht" name="nachricht" rows="5" required
+                      placeholder="Deine Nachricht an mich ..."></textarea>
+            <button type="submit" id="absenden">Absenden</button>
+        </form>
+    </div>
+</main>
+<footer>
+    <p>©Isalena Sutter, Schwimmen</p>
+    <ul id="footer">
+        <li><a href="../impressum/index.html">Impressum</a></li>
+        <li><a href="index.html">Kontakt</a></li>
+    </ul>
+</footer>
+</body>
+</html>
